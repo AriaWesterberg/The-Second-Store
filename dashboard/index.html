@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team metrics | The Second Store</title>
+<style>
+body { margin: 0; background: #f6f7f3; color: #19372e; font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 96rem; margin: 3rem auto; padding: 0 1.5rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 0; }
+section { overflow-x: auto; background: white; }
+table { border-collapse: collapse; width: 100%; }
+td, th { padding: .8rem; text-align: left; border-bottom: 1px solid #d4ded7; vertical-align: top; }
+th { background: #204538; color: white; }
+a { color: #215c48; }
+#summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin: 1rem 0 2rem; }
+#summary div { background: white; padding: 1rem; border-top: 3px solid #40755e; }
+#summary dd { margin: .25rem 0 0; font-size: 1.5rem; font-weight: 650; }
+</style>
+<main>
+<h1>Team metrics</h1>
+<p id="status" role="status">Loading metrics…</p>
+<dl id="summary"></dl>
+<section aria-label="Team metrics table" tabindex="0"><table hidden><thead></thead><tbody></tbody></table></section>
+<p><a href="./metrics.csv">Open source CSV</a></p>
+</main>
+<script>
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  text = text.replace(/^\uFEFF/, '');
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') {
+      if (quoted && text[i + 1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && ch === ',') {
+      row.push(field); field = '';
+    } else if (!quoted && (ch === '\n' || ch === '\r')) {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); rows.push(row); row = []; field = '';
+    } else field += ch;
+  }
+  if (quoted) throw Error('Unclosed quoted field');
+  row.push(field); rows.push(row);
+  return rows.filter(cells => cells.some(value => value.trim()));
+}
+async function displayMetrics() {
+  const response = await fetch('./metrics.csv');
+  if (!response.ok) throw Error('CSV unavailable');
+  const [headers, ...records] = parseCSV(await response.text());
+  if (!headers) throw Error('CSV is empty');
+  const table = document.querySelector('table');
+  const labels = {incumbent_value:'Incumbent value', our_value:'Our value', real_company:'Real company', source_url:'Source', as_of:'As of'};
+  const heading = table.tHead.insertRow();
+  for (const key of headers) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = labels[key] || key[0].toUpperCase() + key.slice(1);
+    heading.append(cell);
+  }
+  for (const record of records) {
+    const row = table.tBodies[0].insertRow();
+    headers.forEach((key, index) => {
+      const cell = row.insertCell();
+      const value = record[index] || '';
+      if (key === 'source_url' && /^https?:\/\//i.test(value)) {
+        const link = document.createElement('a');
+        link.href = value; link.textContent = 'View source'; cell.append(link);
+      } else cell.textContent = value || '—';
+    });
+  }
+  const gapHeading = document.createElement('th');
+  gapHeading.scope = 'col';
+  gapHeading.textContent = 'Gap (ours minus incumbent)';
+  heading.append(gapHeading);
+
+  const pillars = new Set();
+  let reported = 0, comparable = 0, targets = 0;
+  const number = value => value.trim() && Number.isFinite(Number(value)) ? Number(value) : null;
+  records.forEach((record, index) => {
+    const get = key => (record[headers.indexOf(key)] || '').trim();
+    const pillar = get('pillar').toLowerCase();
+    if (pillar) pillars.add(pillar);
+    const ours = number(get('our_value'));
+    const incumbent = number(get('incumbent_value'));
+    if (ours !== null) reported++;
+    if (number(get('target')) !== null) targets++;
+    const gapCell = table.tBodies[0].rows[index].insertCell();
+    if (ours === null || incumbent === null) {
+      gapCell.textContent = 'Awaiting values';
+      return;
+    }
+    comparable++;
+    const gap = ours - incumbent;
+    const unit = get('unit') === '%' ? 'percentage points' : get('unit');
+    gapCell.textContent = (gap > 0 ? '+' : '') + gap.toLocaleString('en-US', {maximumFractionDigits: 6}) + ' ' + unit;
+  });
+  const summary = document.querySelector('#summary');
+  for (const [label, value] of [
+    ['Pillars tracked', pillars.size],
+    ['Team values reported', reported + ' of ' + records.length],
+    ['Benchmark comparisons available', comparable + ' of ' + records.length],
+    ['Targets set', targets + ' of ' + records.length]
+  ]) {
+    const card = document.createElement('div');
+    const term = document.createElement('dt');
+    const detail = document.createElement('dd');
+    term.textContent = label;
+    detail.textContent = value;
+    card.append(term, detail);
+    summary.append(card);
+  }
+  table.hidden = false;
+  document.querySelector('#status').textContent = records.length + (records.length === 1 ? ' metric' : ' metrics');
+}
+displayMetrics().catch(() => { document.querySelector('#status').textContent = 'Unable to load the metrics. Check the source CSV below.'; });
+</script>
+</html>
