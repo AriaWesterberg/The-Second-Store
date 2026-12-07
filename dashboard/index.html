@@ -52,6 +52,7 @@ function parseCSV(text) {
   return rows.filter(cells => cells.some(value => value.trim()));
 }
 async function displayMetrics() {
+  // ME: I read metrics.csv here to show each teammate's value beside the incumbent benchmark.
   const response = await fetch('./metrics.csv');
   if (!response.ok) throw Error('CSV unavailable');
   const [headers, ...records] = parseCSV(await response.text());
@@ -67,6 +68,7 @@ async function displayMetrics() {
   }
   for (const record of records) {
     const row = table.tBodies[0].insertRow();
+    row.id = record[headers.indexOf('owner')].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
     headers.forEach((key, index) => {
       const cell = row.insertCell();
       const value = record[index] || '';
@@ -118,6 +120,7 @@ async function displayMetrics() {
     summary.append(card);
   }
   table.hidden = false;
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   document.querySelector('#status').textContent = records.length + (records.length === 1 ? ' metric' : ' metrics');
 }
 displayMetrics().catch(() => { document.querySelector('#status').textContent = 'Unable to load the metrics. Check the source CSV below.'; });

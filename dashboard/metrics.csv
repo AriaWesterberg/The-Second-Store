@@ -1,4 +1,4 @@
 pillar,owner,metric,unit,incumbent_value,our_value,target,real_company,source_url,as_of
-Source,Luke Miranda,Supplier on-time in full,%,,,,Sauer Compressors USA,https://sourceday.com/case-studies/sauer-compressors-supplier-otd/,
+Source,Luke Miranda,Supplier on-time in full,%,73,,73,FMI grocery retail benchmark (Q4 2020 median),https://www.fmi.org/docs/default-source/webinars/210629-fmi-sc-benchmarking_vf.pdf#page=15,
 DELIVER,Hogan S.,Perfect order fulfillment,%,,,,Walmart (vendor claim),https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-ai-network-orchestrating-walmarts-fastest-holiday-deliveries-yet.html,
 PLAN,Nick M.,Forecast accuracy,%,96.5,90,,Kraft Heinz (vendor claim),https://o9solutions.com/articles/kraft-heinzs-demand-forecast-accuracy,2025-03-24
