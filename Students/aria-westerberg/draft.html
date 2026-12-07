@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Minnesota harvest return risk — draft</title><h1>Minnesota harvest return risk</h1><p>Which regions should prioritize grain quality inspections based on harvest precipitation?</p><label>County <select id="county"></select></label> <label>Year <select id="year"><option>2025</option><option>2024</option><option>2023</option></select></label><p id="status" role="status"></p><div id="chart"></div><p>Weather is a screening indicator, not actual return volume. Source: <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>.</p><script>
+const locations={"Blue Earth":[44.16,-94.00],"Martin":[43.65,-94.46],"Nobles":[43.62,-95.60],"Renville":[44.77,-94.99],"Stearns":[45.55,-94.16]};
+const county=document.querySelector('#county'),year=document.querySelector('#year'),status=document.querySelector('#status'),chart=document.querySelector('#chart');
+for(const name of Object.keys(locations))county.add(new Option(name,name));
+let data; let request=0;
+async function draw(){const token=++request;chart.replaceChildren();status.textContent='Loading source data…';const [latitude,longitude]=locations[county.value],y=year.value;
+const url='https://archive-api.open-meteo.com/v1/archive?'+new URLSearchParams({latitude,longitude,start_date:y+'-09-01',end_date:y+'-11-30',daily:'precipitation_sum',timezone:'America/Chicago'});
+try{// Data enters from the historical API; this draft does not store an offline copy.
+const response=await fetch(url);if(!response.ok)throw Error('HTTP '+response.status);const result=await response.json();if(token!==request)return;data=result.daily;
+const totals=[0,0,0];data.time.forEach((date,i)=>{const v=data.precipitation_sum[i];if(v===null||!Number.isFinite(v))throw Error('Missing precipitation');totals[Number(date.slice(5,7))-9]+=v;});
+const max=Math.max(1,...totals);totals.forEach((v,i)=>{const p=document.createElement('p');p.textContent=['September','October','November'][i]+': '+v.toFixed(1)+' mm ';const bar=document.createElement('meter');bar.max=max;bar.value=v;p.append(bar);chart.append(p);});status.textContent='Harvest total: '+totals.reduce((a,b)=>a+b,0).toFixed(1)+' mm';
+}catch(e){if(token===request)status.textContent='Data unavailable: '+e.message;}}
+county.onchange=year.onchange=draw;draw();
+</script></html>
