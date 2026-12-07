@@ -12,3 +12,15 @@ The assistant initially proposed lowercase students/; GitHub directory inspectio
 An attempt to retrieve the Open-Meteo archive response through the assistant's web access failed. No sample numbers were substituted. Draft requests the actual API in the browser; successful retrieval and independent spot checks are still pending.
 
 Add the full verbatim prompts from the chat and your own browser test notes before submission.
+
+## Follow-up prompts and evidence (December 7)
+- User clarification: "dont worry, its supposed to all be for Minnesota Agriculture, not planes. Just a mistype"
+- User supplied a screenshot of the live draft: Blue Earth 2025, 60.2 + 73.2 + 44.6 = 178.0 mm.
+- User uploaded data.json after running the browser downloader. The original API responses and retrieval timestamps were committed; 15 datasets each contain 91 dates.
+- User supplied a screenshot of the final page with Martin County and 2024 selected. The page reported loading 1,365 records from stored data.json. Monthly totals 1.4 + 23.4 + 63.7 = 88.5 mm; rank 5 of 5.
+
+## What changed
+The initial live API draft depended on an external service. The final index.html reads the committed JSON instead and calculates monthly totals and relative precipitation rankings. Weather is a screening proxy, not actual returns. The assistant could not directly retrieve the API initially; the browser downloader resolved that access problem. No claim is made that the user's browser draft broke.
+
+## Before submission
+Paste the original full assignment prompt verbatim and any omitted prompts from the chat; this log contains summaries and observed evidence, not a complete verbatim transcript. Add your own three // ME: comments to index.html and verify the regional chart and recommendation lower on the page.
