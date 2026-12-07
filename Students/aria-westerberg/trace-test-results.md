@@ -1,0 +1,2 @@
+# Prototype timing — 2026-12-07
+100 synthetic records; five successful lookups using JavaScript Array.find and Node performance.now. Times in seconds: 0.000020371, 0.000003135, 0.000001482, 0.000001773, 0.000002854. Median: 0.000002854 seconds. This measures only local in-memory lookup, excluding data ingestion, network, human validation and real supply chain tracing. Not comparable to Walmart's end-to-end pilot. Browser demo timings may differ. Target remains 120 seconds for proposed end-to-end capability.
