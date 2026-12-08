@@ -1,5 +1,5 @@
 pillar,owner,metric,unit,incumbent_value,our_value,target,real_company,source_url,as_of
 Source,Luke Miranda,Supplier on-time in full,%,73,98.5,73,Food producer supplying Walmart (RJW Logistics vendor claim),https://www.fmi.org/docs/default-source/webinars/210629-fmi-sc-benchmarking_vf.pdf#page=15,2026-12-07
-DELIVER,Hogan S.,Perfect order fulfillment,%,90,90,96,APQC Open Standards Benchmarking,https://kpmg.com/us/en/articles/2026/perfect-order-performance.html,2026
+DELIVER,Hogan S.,Perfect order fulfillment,%,98.5%,94,97,Walmart (vendor claim),https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-ai-network-orchestrating-walmarts-fastest-holiday-deliveries-yet.html,2025-12-08
 PLAN,Nick M.,Forecast accuracy,%,96.5,90,,Kraft Heinz (vendor claim),https://o9solutions.com/articles/kraft-heinzs-demand-forecast-accuracy,2025-03-24
 RETURN,Aria Westerberg,Time to trace a lot,seconds,2.2,0.000002854,120,Walmart (reported mango pilot; ours synthetic in-memory lookup only),https://www.lfdecentralizedtrust.org/case-studies/walmart-case-study,2026-12-07
