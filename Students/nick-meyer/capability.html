@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLAN | Minnesota Corn Harvest Planning</title>
+<style>body{font:1rem/1.6 system-ui,sans-serif;background:#f6f7f3;color:#19372e;margin:0}main{max-width:760px;margin:3rem auto;padding:0 1.5rem}h1{line-height:1.2}section{background:white;padding:1.2rem 1.5rem;margin:1rem 0;border-left:4px solid #40755e}h2{font-size:1.2rem;margin-top:0}a{color:#215c48}.eyebrow{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #d4ded7}caption{text-align:left;font-size:.85rem}ol,ul{padding-left:1.2rem}</style></head>
+<body><main>
+<p class="eyebrow">The Second Store · Minnesota Agriculture · PLAN</p>
+<h1>Know where the corn will be before harvest starts</h1>
+<p>Nick Meyer · Buyer capability</p>
+
+<section><h2>The claim</h2>
+<p>Before harvest begins, we rank Minnesota counties by how much corn they are likely to produce and turn that into truckloads and bin space. Your dispatchers can then book capacity where the crop will actually be, instead of guessing.</p></section>
+
+<section><h2>The proof: forecast accuracy</h2>
+<table><caption>Dashboard values, forecast accuracy in percent</caption>
+<thead><tr><th scope="col">Kraft Heinz with o9 (incumbent)</th><th scope="col">Our county-share forecast</th><th scope="col">“Same as last year” check</th></tr></thead>
+<tbody><tr><td>70%</td><td>89%</td><td>89.6%</td></tr></tbody></table>
+<p>Our 89% comes from a backtest. We used each county’s 2021–2022 share of the state crop to predict 2023 for the 53 counties USDA published in all three years, and scored it as 1 minus total error divided by total actual bushels. Kraft Heinz reports 70% accuracy at a four-week lag for packaged-food demand.</p>
+<p>These numbers are not a fair head-to-head. A yearly county crop total is steadier than weekly grocery demand, so our higher number does not mean our method is better. Our method also scored slightly below a simple “same as last year” forecast. The backtest gave the method the real 2023 state total, so in real use accuracy would likely be lower. What we offer is not a sharper forecast. It is a ranking already turned into truck and storage numbers before harvest, which updates as soon as USDA updates its statewide forecast.</p>
+<p><a href="../../dashboard/#nick-m">See our dashboard metric</a></p></section>
+
+<section><h2>How it works</h2>
+<p>This improves the <strong>flow of information</strong> that the <strong>flow of goods</strong> depends on. Corn can only move as fast as trucks and storage are ready for it.</p>
+<ol>
+<li><strong>Data we capture:</strong> USDA corn production by county for recent years, in bushels, and the latest statewide crop forecast.</li>
+<li><strong>What we work out:</strong> each county’s usual share of the state crop. That share times the statewide forecast gives the expected bushels in each county, and from those we work out truckloads (about 1,000 bushels per semi) and storage space.</li>
+<li><strong>Who acts on it:</strong> a dispatcher or elevator manager uses the ranking to reserve trucks and bin space in the top counties before harvest. An AI agent can reload new USDA numbers, rerun the ranking and draft the booking requests. A person approves every booking.</li>
+</ol>
+<p>For example, using the 2021–2023 average, Renville County ranks first with an expected 58.6 million bushels, about 58,600 truckloads. The top 10 counties hold about 28% of the state crop, roughly 471,000 truckloads, mostly in the south and west.</p></section>
+
+<section><h2>Real-world example: Kraft Heinz and o9 Solutions</h2>
+<p>Kraft Heinz moved its demand planners onto o9’s AI planning platform in a partnership that began in 2022. Machine learning keeps refining the forecasts, and planners can see why the system recommends what it does. The company reports 70% accuracy at a four-week lag, weekly item-level accuracy up 10%, and excess inventory down 25%. These figures come from a vendor case study, not an independent audit.</p>
+<p><a href="https://o9solutions.com/articles/kraft-heinzs-demand-forecast-accuracy">Kraft Heinz demand forecast accuracy (o9 Solutions, March 2025)</a></p></section>
+
+<section><h2>The new constraint</h2>
+<p>Once you book trucks from our ranking, your plan is only as good as the data behind it. USDA publishes county numbers a year or more after harvest, and it withholds some counties to protect farm privacy. Martin and Faribault rank 2nd and 4th, but they have no 2023 numbers. We do not model this year’s local weather, so a hailstorm or drought in one county can leave trucks and bins in the wrong place during the busiest weeks of the year.</p>
+<p><strong>How we manage it:</strong></p>
+<ul>
+<li>Counties with missing years are flagged, so you know which ranks are less certain.</li>
+<li>We rerun the plan whenever USDA revises its statewide forecast. The planning number is an input you can change.</li>
+<li>Book firm capacity for the top counties and keep flexible capacity for the rest. Check crop conditions in the field before you commit the final loads.</li>
+<li>Agent-drafted bookings are never sent without a person’s approval.</li>
+</ul></section>
+
+<section><h2>Your signal: corn by county</h2>
+<p>Use our data page to choose a year or a three-year average, see the county ranking, and change the statewide crop, share hauled and bushels per load. Every truck and storage estimate updates, and you can download the planning table.</p>
+<p><a href="./mn-corn-harvest-trucks-storage.html">Explore the Minnesota corn harvest data page</a></p></section>
+
+<p><a href="../../dashboard/">Team metrics dashboard</a> · <a href="../../">The Second Store home</a></p>
+</main></body></html>
