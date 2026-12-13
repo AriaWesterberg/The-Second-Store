@@ -1,50 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reliable agricultural supply for Minnesota buyers | Luke Miranda</title>
-  <link rel="stylesheet" href="../../style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier reliability | Luke Miranda</title>
+<link rel="stylesheet" href="../../style.css">
+<style>
+.wrap{max-width:960px;padding-inline:clamp(18px,4vw,40px)}
+header{background:#15342f;color:#fff;padding:24px 0 32px}
+header a,header .eyebrow{color:#c3e3d4}
+nav,.label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:15px;margin-bottom:26px}
+h1{color:white;line-height:1.12;font-size:clamp(32px,5vw,50px);letter-spacing:-.03em}
+.lead{font-size:clamp(18px,2.3vw,22px);margin:12px 0 20px}
+.label{font-weight:600;margin:9px 0 4px}
+.label b{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.track{height:12px;background:#36534e;border-radius:3px;overflow:hidden}
+.track:before{content:"";display:block;width:73%;background:#bacfc8;height:100%}
+.goal{color:#f9d47e}
+.track.goal:before{width:85%;background:currentColor}
+.note{color:#e1eee8;margin:18px 0 0}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.25;letter-spacing:-.02em;color:var(--ink);text-transform:none}
+main{font-size:18px}
+section{padding-bottom:24px;border-bottom:1px solid var(--line)}
+p{margin:10px 0}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;padding:0;margin:20px 0 12px}
+li{border-top:3px solid #609781;padding-top:10px}
+li strong{display:block;color:var(--accent);margin-bottom:5px}
+footer{padding-bottom:36px}
+@media(max-width:680px){ol{grid-template-columns:1fr;gap:14px}.label{font-size:15px}main{font-size:17px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <p class="eyebrow">Supplier operations · Luke Miranda</p>
-      <h1>Reliable agricultural supply for Minnesota buyers</h1>
-      <p>Our initial target is for at least 85% of your orders to arrive on time and in full during the pilot.</p>
-    </div>
-  </header>
-  <main class="wrap">
-    <section>
-      <h2>Supplier delivery benchmark</h2>
-      <p>We count an order as on time and in full (OTIF) only if you receive the full quantity by the agreed date. We divide those orders by all orders due during the pilot.</p>
-      <p><a href="https://www.fmi.org/docs/default-source/webinars/210629-fmi-sc-benchmarking_vf.pdf#page=15">FMI’s Q4 2020 grocery industry study</a> reported a median supplier OTIF of 73%. We use that as a stand-in for the incumbent. Our 85% target is 12 percentage points higher. The dashboard’s 98.5% figure is a result RJW Logistics reports for one customer, not our own performance.</p>
-      <p>We’re starting conservatively because the ordering process is new. If we consistently meet 85% and both teams agree the receiving records are accurate, we’ll review the results with you before considering a 90% target.</p>
-      <p><a href="../../dashboard/">View the team dashboard</a></p>
-    </section>
-    <section>
-      <h2>How we spot shortages before delivery</h2>
-      <p>Under the pilot, suppliers would confirm purchase order numbers, quantities and dates in a shared portal. If a grower confirms less than ordered or a later date, our purchasing team would check for replacement supply and alert you before the shipment is due. Your receiving team would record actual dates and quantities against the original order so we can measure OTIF together.</p>
-    </section>
-    <section>
-      <h2>When we can combine shipments</h2>
-      <p>Combining loads can help us meet delivery windows when weekly volumes are steady. Our chart groups 2022 truck shipments from Minnesota by destination state and commodity, then ranks states by estimated shipment value. Your route planner uses those rankings to decide which markets to look at first and checks your weekly shipment weights before booking a recurring truck.</p>
-    </section>
-    <section>
-      <h2>How RJW Logistics improved delivery</h2>
-      <p>RJW Logistics Group helped a food producer consolidate its Walmart shipments. In its own case study, RJW reports that the producer’s OTIF rose from 60% to 98.5% in eight months after joining its Walmart Retail Consolidation Program.</p>
-      <p><a href="https://rjwgroup.com/case_studies/rjw-delivers-38-5-otif-improvement-for-global-food-producer/">Read the RJW Logistics case study</a></p>
-    </section>
-    <section>
-      <h2>What we check before committing</h2>
-      <p>A supplier can confirm an order and still fall short. We check outstanding commitments before pickup and flag changes to your buyer. A state can rank high for the year because of harvest demand and still have too little freight for a weekly truck in slower months. Before committing to a recurring pickup, your route planner checks weekly shipment weights for the same destination during harvest and slower months against the truck’s usable capacity.</p>
-    </section>
-    <section>
-      <h2>Explore the shipment data</h2>
-      <p>Compare destination states for cereal grains, other agricultural products and animal feed using Freight Analysis Framework data.</p>
-      <p><a class="button" href="minnesota-truck-routes.html">Explore Minnesota truck shipment rankings</a></p>
-    </section>
-    <p><a href="../../">Back to the storefront</a></p>
-  </main>
+<header>
+  <div class="wrap">
+    <nav><a href="../../">← Storefront</a><a href="../../dashboard/">Team dashboard →</a></nav>
+    <p class="eyebrow">SOURCE · Luke Miranda · Minnesota agriculture</p>
+    <h1>Will the full order arrive on time?</h1>
+    <p class="lead">Our pilot target is for at least <strong>85% of your orders</strong> to arrive on time and in full (OTIF).</p>
+    <div class="label"><span>Incumbent estimate · FMI benchmark</span><b>73%</b></div>
+    <div class="track" aria-hidden="true"></div>
+    <div class="label goal"><span>Our pilot target</span><b>85%</b></div>
+    <div class="track goal" aria-hidden="true"></div>
+    <p class="note">That’s 12 more complete, on-time orders per 100 due if we meet our target. We use <a href="https://www.fmi.org/docs/default-source/webinars/210629-fmi-sc-benchmarking_vf.pdf#page=15">FMI’s Q4 2020 median supplier OTIF</a> to estimate the incumbent’s performance. Your supplier’s actual rate may differ.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>What if only half your grain is confirmed for Friday?</h2>
+    <p>A shared purchasing portal would give us time to act before your receiving team discovers a shortage at the dock.</p>
+    <ol>
+      <li><strong>1. Check the order</strong>The grower confirms the purchase order number, quantity and date. Our buyer sees that only half the grain is available.</li>
+      <li><strong>2. Find a replacement</strong>We alert you and check whether another grower can cover the shortfall by Friday.</li>
+      <li><strong>3. Verify the receipt</strong>Your team records what arrived and when. A half load on Friday still counts as a miss if the balance arrives late.</li>
+    </ol>
+    <p>A confirmation can change. We’d recheck supply before pickup and flag any delay. The portal gives us warning, but it can’t guarantee replacement grain.</p>
+  </section>
+  <section>
+    <h2>How we’ll decide whether to raise the target</h2>
+    <p>We’ll count all orders due during the pilot and calculate the percentage received in full by the agreed date. We’ll check receipts against the original purchase orders together.</p>
+    <p>We’re starting at <strong>85%</strong> because the ordering process is new. If we consistently meet that target and both teams agree the records are accurate, we’ll discuss raising it to <strong>90%</strong>.</p>
+  </section>
+  <section>
+    <h2>What another food supplier achieved</h2>
+    <p><a href="https://rjwgroup.com/case_studies/rjw-delivers-38-5-otif-improvement-for-global-food-producer/">RJW Logistics reports</a> that after it combined a food producer’s Walmart shipments, the producer’s OTIF rose from <strong>60% to 98.5% in eight months</strong>. The dashboard’s 98.5% figure comes from that vendor’s case study. Our own results will come from the pilot.</p>
+  </section>
+  <section>
+    <h2>Which shipments could share a truck?</h2>
+    <p>Our route planner uses 2022 Freight Analysis Framework data to rank destinations by the dollar value of agricultural goods shipped from Minnesota. A high annual value can hide a short harvest rush. Before combining loads, we’d check weekly weights, available truck capacity and delivery windows during both harvest and slower months.</p>
+    <a class="button" href="minnesota-truck-routes.html">Explore Minnesota truck routes →</a>
+  </section>
+</main>
+<footer class="wrap"><a href="../../dashboard/">Compare team metrics</a></footer>
 </body>
 </html>
