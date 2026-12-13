@@ -1,20 +1,24 @@
-# Session 10 Exit — Luke Miranda (Source)
+# SOURCE pitch — Luke Miranda
 
-## 1. Claim
+## Claim
 
-Our firm helps Minnesota agricultural distributors identify which out-of-state markets they should prioritize for regular truck routes. By using historical freight data, we can identify markets with high agricultural demand and help route planners make more informed decisions. Our goal is to provide buyers with more reliable deliveries while avoiding unnecessary transportation costs. Before committing to a regular route, we would review weekly order volumes to make sure there is enough freight to justify it.
+If you order a full truckload of grain for Friday and only half arrives, you still have a shortage. That’s why our initial target is for at least 85% of your orders to arrive on time and in full during the pilot.
 
-## 2. Number
+## Number and example
 
-The metric we focus on is supplier on-time in full, also known as OTIF. This measures whether orders arrive on time and in the correct quantities. According to FMI’s 2020 grocery industry benchmark, the median supplier OTIF was 73%. In comparison, our dashboard uses a benchmark of 98.5% from an RJW Logistics case study. Although we have not yet achieved this ourselves, it demonstrates what is possible with improved logistics coordination.
+FMI’s grocery industry study reported a median supplier OTIF of 73% in the fourth quarter of 2020. We use that as an estimate for the incumbent. Our target is 12 percentage points higher.
 
-## 3. Example
+RJW Logistics reports that after it combined Walmart shipments for a food producer, that producer’s OTIF rose from 60% to 98.5% in eight months. That’s one vendor-reported result. We’re starting more conservatively because we’re introducing a new process.
 
-RJW Logistics Group worked with a food producer that struggled to meet Walmart’s delivery requirements. By consolidating shipments and improving transportation coordination, the producer increased its OTIF from 60% to 98.5% in eight months. This also helped reduce transportation costs and compliance fines. Our firm aims to apply a similar approach by identifying markets where shipments can be consolidated and checking whether demand is consistent throughout the year.
+## How it works
+
+Our suppliers would confirm dates and quantities in a shared portal. If a grower could only supply half of Friday’s order, our purchasing team could look for another source and warn you before Friday. Our Minnesota freight chart helps us identify routes where we might combine shipments. We’d check weekly weights and delivery windows before doing that.
+
+Together, we’d compare your receipts with every order due during the pilot. If we consistently meet 85% and agree the records are accurate, we could consider raising the target to 90%.
 
 ## Handoff
 
-Now that we have identified how to improve supplier reliability, I’ll hand it over to our next teammate to explain how their pillar further improves our supply chain.
+Once the supply is confirmed, the next question is how we get the right order to your door. That’s where delivery comes in.
 
 ## Sources
 
