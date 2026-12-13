@@ -55,3 +55,12 @@ The user also provided the GitHub username lmiranda04.
 - A JavaScript test checked all four dropdown options and both data-loading paths. The earlier draft could reset a dropdown selection if the external CSV finished loading after a selection. The revised page keeps the selected commodity.
 - The hosted page loads `minnesota-truck-shipments-2022.csv` from the same folder. It can also use the identical data embedded in the HTML, so it works if the original FAF6 site is offline.
 - Luke supplied the wording for the three `// ME:` comments. The assistant inserted those comments and checked that the HTML code and data stayed the same.
+
+## December 13, 2026 — SOURCE final review and pilot target
+
+1. “I in theory have done all of the assignment for this class, therefore i should be mostly ready for the final. can you let me know what needs to be changed on my side of things?” (Attached the Canvas final instructions.) AI compared the rubric with the repository and identified that the 73% target matched the benchmark.
+2. “would an agent be able to standardize and make each claim consistant? Why do you propose 90% instead of 85%?” AI compared the two proposals. Neither is a measured result for our firm. Luke questioned the initial 90% recommendation.
+3. “is 85% an individual thing or is it a teamwide thing?” AI checked the assignment and explained that the target belongs to Luke’s SOURCE row.
+4. “okay let's go for 85%. My logic to this is that we are implementing something new, if all goes well, we could then aim for the 90%. in short, i would rather give a more conservative estimate and then adjust to a higher percentage if needed.” Luke chose 85% for the pilot and reserved 90% for later review. AI revised the dashboard row, capability page, speaking notes and switching risk section. AI suggested checking consistent performance and matching receiving records before raising the target.
+
+Evidence check during the review: FMI reports a 73% supplier median. RJW reports 60% to 98.5% for one customer. The revised wording separates these examples from our proposed targets. The freight chart measures shipment value, so actual order quantities and dates are needed to test OTIF.
