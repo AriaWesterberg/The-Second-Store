@@ -64,3 +64,7 @@ The user also provided the GitHub username lmiranda04.
 4. “okay let's go for 85%. My logic to this is that we are implementing something new, if all goes well, we could then aim for the 90%. in short, i would rather give a more conservative estimate and then adjust to a higher percentage if needed.” Luke chose 85% for the pilot and reserved 90% for later review. AI revised the dashboard row, capability page, speaking notes and switching risk section. AI suggested checking consistent performance and matching receiving records before raising the target.
 
 Evidence check during the review: FMI reports a 73% supplier median. RJW reports 60% to 98.5% for one customer. The revised wording separates these examples from our proposed targets. The freight chart measures shipment value, so actual order quantities and dates are needed to test OTIF.
+
+5. “okay, what next needs to be done” AI checked outstanding work and identified the open pull request, log and presentation preparation.
+6. “the presentation will be on dec 15 instead of the 21st, so i would like to focus on that first. I will work on the presentation later with my group, but currently right now i am working alone and would like to work on the github page.” AI revised the SOURCE page to compare 73% and 85% visually and show a grain shortage example. Luke reserved the slide deck for group work.
+7. “professor clerifed the team review for this is optional” and “Merge and publish my changes”. Luke chose to publish without requesting a review.
