@@ -1,32 +1,32 @@
 {
   "items": [
     {
-      "name": "Harvest capacity planning",
-      "description": "Before harvest, we rank Minnesota counties by expected corn production and turn that into the truckloads and bin space needed in each county, so capacity is booked where the crop will be.",
-      "pillar": "Plan",
-      "owner": "Nick Meyer",
-      "metric": "Forecast accuracy, target 90%"
+      "name": "Reserve trucks and bin space",
+      "description": "Nick uses USDA county forecasts to estimate truckloads and storage needs before harvest. Dispatchers can adjust bookings when crop estimates change.",
+      "Pillar": "PLAN",
+      "Lead": "Nick Meyer",
+      "Target": "90% forecast accuracy"
     },
     {
-      "name": "Confirmed grain supply",
-      "description": "We confirm quantities with growers ahead of each delivery date, flag shortfalls early and source the balance from another grower before your deadline.",
-      "pillar": "Source",
-      "owner": "Luke Miranda",
-      "metric": "Supplier on-time in full, target 85%"
+      "name": "Check supply before pickup",
+      "description": "Luke’s purchasing team would check grower confirmations in a shared portal. If a grower confirms only 600 of 1,000 bushels, the buyer can seek the remaining 400 before Friday.",
+      "Pillar": "SOURCE",
+      "Lead": "Luke Miranda",
+      "Target": "85% of orders on time and in full"
     },
     {
-      "name": "Corn delivery to processors and buyers",
-      "description": "We schedule and deliver US No. 2 Yellow Corn by the bushel to your facility, with the right quantity, on the agreed date and with complete paperwork.",
-      "pillar": "Deliver",
-      "owner": "Hogan Sinjem",
-      "metric": "Perfect order fulfillment, target 97%"
+      "name": "Adjust for delivery delays",
+      "description": "Hogan’s tracking proposal uses driver locations and weather to update arrival estimates. AI handles routine updates while staff verify disruptions so you can reschedule unloading.",
+      "Pillar": "DELIVER",
+      "Lead": "Hogan Sinjem",
+      "Target": "97% perfect order fulfillment"
     },
     {
-      "name": "Lot traceability and returns",
-      "description": "Every lot carries its farm of origin, shipment date and inspection record, so a rejected or recalled lot can be traced quickly and handled through an agreed return process.",
-      "pillar": "Return",
-      "owner": "Aria Westerberg",
-      "metric": "Time to trace a lot, target under 2 minutes"
+      "name": "Trace a rejected lot",
+      "description": "Aria’s team would match a lot ID to its farm, shipment date and inspection record. Quality staff would verify which lots need a hold or return.",
+      "Pillar": "RETURN",
+      "Lead": "Aria Westerberg",
+      "Target": "Trace the farm in under 2 minutes with complete, verified records"
     }
   ]
 }
