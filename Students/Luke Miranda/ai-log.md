@@ -68,3 +68,9 @@ Evidence check during the review: FMI reports a 73% supplier median. RJW reports
 5. “okay, what next needs to be done” AI checked outstanding work and identified the open pull request, log and presentation preparation.
 6. “the presentation will be on dec 15 instead of the 21st, so i would like to focus on that first. I will work on the presentation later with my group, but currently right now i am working alone and would like to work on the github page.” AI revised the SOURCE page to compare 73% and 85% visually and show a grain shortage example. Luke reserved the slide deck for group work.
 7. “professor clerifed the team review for this is optional” and “Merge and publish my changes”. Luke chose to publish without requesting a review.
+
+## SOURCE evidence review
+
+- “according to my professor, he said not to do S10 since class was cancelled that day. Since S10 mentioned the in class activity, it was not possible to do that assignment. You may add S10 to my github if you think it makes our claim more credible” — AI checked the existing pitch and left it as preparation for the final presentation. No additional S10 submission.
+- “ok perfect lets just focus on our stuff. I imagined i would do the team homepage with our group so that they can add input as well. Other than AI log and practice, what else needs to be done on our github?” — AI compared the repository with the rubric and identified a gap between shipment consolidation and supplier confirmations. Luke reserved the homepage for the team.
+- “okay, could you go and strengthen this claim?” — AI revised the SOURCE page and pitch. North Carolina’s guide illustrates partial confirmations. SourceDay reports timing improvements at Sauer, while RJW reports OTIF for consolidated loads. AI kept Luke’s 85% pilot target and suggested checking flagged shortages against original deadlines. Neither vendor result establishes the pilot’s performance.
