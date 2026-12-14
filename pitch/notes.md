@@ -10,7 +10,7 @@ We propose standardized CSV exports, agreed field mappings, sample records, shor
 
 A buyer switching to our firm would need to set us up in their purchasing system and make sure our product codes, order confirmations, and delivery records match what their receiving team uses. We’d agree on those details up front and start with a small trial order. The buyer could keep their current supplier during the trial. We’d compare the buyer’s receipts with the original orders due, aiming for at least 85% on time and in full. Because the process is new, we’d consider 90% only after consistently meeting 85% and verifying the records together.
 
-## Switching risk — DELIVER (UNFI)
+## Switching risk — DELIVER (Hogan Sinjem)
 
 Grocery retailers would need to adjust how they track deliveries, receive status updates, and communicate with distribution teams. Employees would need to learn how to use AI-assisted tracking and when to contact a person if delivery information is uncertain.
 
