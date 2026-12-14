@@ -2,17 +2,17 @@
 
 ## Claim
 
-Harvest is the busiest few weeks of your year, and every truck or bin sitting in the wrong county costs you money. Our promise is simple: before harvest starts, we tell you where the corn will be. We rank every Minnesota county by expected production and turn that into truckloads and bin space, so you book capacity where the crop actually is, not where you guessed.
+Harvest is the busiest few weeks of your year, and every truck or bin in the wrong county costs you money. Our promise: before harvest begins, we forecast each Minnesota county’s corn crop about as accurately as the “same as last year” baseline, and we turn that forecast into truckloads and bin space so your dispatchers can book capacity before the rush.
 
 ## Number
 
-Our county forecast scored **89% accuracy** in a backtest on USDA data, using 2021–2022 shares to predict 2023. Our incumbent benchmark, Kraft Heinz, reports **70%** at a four-week lag. To be straight with you, that isn't a fair head-to-head. A yearly crop total is steadier than weekly grocery demand, and a simple "same as last year" forecast scored 89.6%. Our edge isn't a sharper number. It's a forecast that arrives already turned into trucks and bins, and updates the moment USDA revises its state forecast. Our target is 90%.
+In a backtest on USDA county data, using 2021–2022 shares to predict 2023 for 53 counties, our forecast scored 89% accuracy. Kraft Heinz, our incumbent benchmark, reports 70% at a four-week lag. That isn’t a fair head-to-head: a yearly crop total is steadier than weekly grocery demand. And a simple “same as last year” forecast scored 89.6%, so we tie it rather than beat it. Our edge isn’t a sharper number. It’s a forecast that arrives already turned into trucks and bins, and updates as soon as USDA revises its state forecast. Our target is 90%.
 
 *Source: our USDA NASS county backtest vs. Kraft Heinz (o9 Solutions, vendor claim).*
 
 ## Example
 
-Kraft Heinz made this shift with o9 Solutions starting in 2022. AI builds the forecast and planners review and steer it. They report 70% accuracy four weeks out, weekly item-level accuracy up 10%, and excess inventory down 25%. Those are vendor-reported figures, but the lesson holds: plan before the product moves, and waste drops.
+Kraft Heinz made this shift with o9 Solutions starting in 2022. AI builds the forecast, and planners review and steer it. They report 70% accuracy four weeks out, weekly item-level accuracy up 10%, and excess inventory down 25%. Those are vendor-reported figures, but the lesson holds: plan before the product moves, and waste drops. For you, Renville County alone needs about 58,600 truckloads, and you know that before the first combine rolls.
 
 ## Handoff
 
