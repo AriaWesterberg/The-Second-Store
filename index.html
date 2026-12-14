@@ -3,49 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storefront</title>
+<title>The Second Team | Minnesota corn distribution</title>
+<meta name="description" content="A Minnesota corn distribution pilot covering harvest planning, grower confirmations, delivery tracking and lot traceability.">
 <link rel="stylesheet" href="style.css">
+<style>
+body{--bg:#f8f7ef;--ink:#18382c;--panel:white;--accent:#18533c;--accent-ink:white;--muted:#466253;--line:#d4dfd5;font-size:17px}
+.wrap{max-width:1080px;padding-inline:clamp(20px,5vw,58px)}
+header{background:#103d30;padding:42px 0;color:white}
+header h1{color:white;font-size:clamp(36px,6vw,64px);line-height:1.15;margin:18px 0 8px;letter-spacing:-.035em}
+header .eyebrow{color:#ffda80;font-weight:700}
+.tagline{font-size:clamp(19px,3vw,26px);color:#edf4e9}
+nav,.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+nav{margin-top:26px}nav a{color:white}header .button{background:#ffda80;color:#103d30}
+a{font-weight:600;text-underline-offset:4px}
+section{margin:38px 0}h2{text-transform:none;letter-spacing:-.02em;font-size:clamp(24px,4vw,32px);color:var(--ink);line-height:1.25}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{padding:24px;display:flex;flex-direction:column;border-radius:8px}
+.card h3{font-size:22px;line-height:1.25;margin-bottom:12px}
+.card p{margin-bottom:18px}.card dl{margin-top:auto;font-size:16px;gap:4px 14px}
+.card dt{font-weight:600}.links{font-size:15px;padding-top:16px;border-top:1px solid var(--line);margin-top:16px}
+#pilot{padding:26px;background:#e3edde;border-radius:8px}
+@media(max-width:730px){.cards{grid-template-columns:1fr}header{padding:30px 0}.card{padding:18px}}
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow" id="eyebrow">OPMT 375 Supply Lab</p>
-    <h1 id="name">Loading…</h1>
-    <p class="tagline" id="tagline"></p>
-  </div>
-</header>
+<header><div class="wrap">
+<p class="eyebrow" id="eyebrow">OPMT 375 Supply Lab</p>
+<h1 id="name">The Second Team</h1>
+<p class="tagline" id="tagline">Minnesota corn for processors and grocery buyers</p>
+<nav aria-label="Buyer links"><a class="button" href="#pilot">Start a pilot</a><a href="dashboard/">Compare team metrics</a><a href="https://github.com/AriaWesterberg/The-Second-Store/tree/main/pitch">Read the team pitch</a></nav>
+</div></header>
 <main class="wrap">
-  <section>
-    <h2>About us</h2>
-    <p id="about"></p>
-  </section>
-  <section>
-    <h2>What we offer</h2>
-    <div id="catalog" class="cards"></div>
-  </section>
-  <section>
-    <h2>How to order</h2>
-    <p id="how"></p>
-    <p><a id="contact" class="button" href="#">Contact us</a></p>
-  </section>
-  <section>
-    <h2>Course projects</h2>
-    <ul>
-      <li><a href="dashboard/">Team dashboard</a></li>
-      <li><a href="Students/Hogan%20Sinjem/capability.html">Hogan Sinjem — DELIVER: AI-assisted delivery tracking</a></li>
-      <li><a href="Students/aria-westerberg/capability.html">Aria Westerberg — RETURN: agricultural lot traceability</a></li>
-      <li><a href="Students/nick-meyer/capability.html">Nick Meyer — PLAN: corn harvest truck and storage planning</a></li>
-      <li><a href="Students/Luke%20Miranda/capability.html">Luke Miranda — SOURCE capability</a></li>
-      <li><a href="Students/Luke%20Miranda/minnesota-truck-routes.html">Luke Miranda — Minnesota agricultural truck routes</a></li>
-    </ul>
-  </section>
-  <section>
-    <h2>Team</h2>
-    <ul id="members" class="members"></ul>
-  </section>
-  <p class="err" id="err"></p>
+<p class="err" id="err" role="alert"></p>
+<section><h2>What if Friday’s order comes up short?</h2><p id="about"></p></section>
+<section><h2>How we’d handle your order</h2>
+<p>These are proposed pilot targets. Each team lead explains the evidence and the limits of the comparison.</p>
+<div id="catalog" class="cards"></div>
+</section>
+<section id="pilot"><h2>Try one shipment alongside your current supplier</h2>
+<p>We’d agree on product codes, delivery windows and lot IDs with your receiving team. Keep your current tracking and recall procedures in place. After the trial, we’d review the receipts and trace a lot together before you decide whether to expand.</p>
+<p id="how"></p><a id="contact" class="button" href="https://github.com/AriaWesterberg/The-Second-Store/issues/new/choose">Request a trial shipment</a></section>
+<section><h2>Meet the team</h2><ul id="members" class="members"></ul></section>
 </main>
-<footer class="wrap small">Page content comes from <code>team.json</code> and <code>catalog.json</code> in this repo.</footer>
+<footer class="wrap small">The Second Team, OPMT 375 Supply Lab. This student project simulates a Minnesota corn distributor.</footer>
+<script>
+// Attach each lead’s evidence to the catalog rendered by the course script.
+const evidence = {
+  PLAN: ['Students/nick-meyer/capability.html','Students/nick-meyer/mn-corn-harvest-trucks-storage.html','Harvest capacity','https://github.com/AriaWesterberg/The-Second-Store/blob/main/pitch/nick-meyer.md'],
+  SOURCE: ['Students/Luke%20Miranda/capability.html','Students/Luke%20Miranda/minnesota-truck-routes.html','Truck routes','https://github.com/AriaWesterberg/The-Second-Store/blob/main/pitch/luke-miranda.md'],
+  DELIVER: ['Students/Hogan%20Sinjem/capability.html','Students/Hogan%20Sinjem/index.html','Minnesota weather','https://github.com/AriaWesterberg/The-Second-Store/blob/main/pitch/hogan-sinjem.md'],
+  RETURN: ['Students/aria-westerberg/capability.html','Students/aria-westerberg/index.html','Harvest precipitation','https://github.com/AriaWesterberg/The-Second-Store/blob/main/pitch/README.md#return']
+};
+const catalogNode = document.getElementById('catalog');
+new MutationObserver(() => {
+  for (const card of catalogNode.querySelectorAll('article')) {
+    const key = card.querySelector('dd')?.textContent.trim().toUpperCase();
+    if (!evidence[key] || card.querySelector('.links')) continue;
+    const [page, data, label, pitch] = evidence[key];
+    const group = document.createElement('div');
+    group.className = 'links';
+    for (const [href, title] of [[page, key+' capability'], [data, label], [pitch, 'Pitch']]) {
+      const a = document.createElement('a');
+      a.href = href; a.textContent = title; group.append(a);
+    }
+    card.append(group);
+  }
+}).observe(catalogNode, {childList:true});
+</script>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
