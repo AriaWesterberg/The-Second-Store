@@ -1,4 +1,13 @@
-# Team storefront
+# The Second Team | Minnesota corn distribution
+
+Our OPMT 375 Supply Lab team proposes a trial shipment for Minnesota corn buyers and processors. Explore our [storefront](https://ariawesterberg.github.io/The-Second-Store/), [team pitch](pitch/README.md) and [dashboard](https://ariawesterberg.github.io/The-Second-Store/dashboard/).
+
+- **Nick Meyer** · [PLAN capability](Students/nick-meyer/capability.html) · [Harvest capacity](Students/nick-meyer/mn-corn-harvest-trucks-storage.html)
+- **Luke Miranda** · [SOURCE capability](Students/Luke%20Miranda/capability.html) · [Truck routes](Students/Luke%20Miranda/minnesota-truck-routes.html)
+- **Hogan Sinjem** · [DELIVER capability](Students/Hogan%20Sinjem/capability.html) · [Minnesota weather](Students/Hogan%20Sinjem/index.html)
+- **Aria Westerberg** · [RETURN capability](Students/aria-westerberg/capability.html) · [Harvest precipitation](Students/aria-westerberg/index.html)
+
+## Supply Lab instructions
 
 This repo is your firm's home in the OPMT 375 Supply Lab. Its web page is your storefront. Its Issues tab is where other teams will contact you, and later where they will send orders.
 
