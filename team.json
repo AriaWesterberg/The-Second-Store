@@ -1,9 +1,9 @@
 {
   "name": "The Second Team",
-  "tagline": "Minnesota corn, moved where and when you need it.",
+  "tagline": "Minnesota corn for processors and grocery buyers",
   "link": "Deliver",
   "chain": "A",
-  "about": "The Second Team is a student-run Deliver firm in the OPMT 375 Supply Lab, working in Minnesota's corn supply chain. We plan harvest capacity before the crop comes in, confirm grain supply with growers, deliver orders on time and in full to processors and buyers, and keep every lot traceable back to its farm of origin. The capabilities listed here are proposals we are testing in the lab, not deployed systems.",
+  "about": "If Friday’s corn shipment falls short, your production schedule can slip before you find another grower. We propose a pilot that gives your team earlier warning and a chance to compare our results with your current supplier before switching.",
   "members": [
     {
       "name": "Aria Westerberg",
@@ -26,5 +26,5 @@
       "role": "Source Lead · grower supply"
     }
   ],
-  "how_to_order": "Click \"Contact us\" to open a new GitHub Issue on this repo. Include: (1) crop and grade (for example, US No. 2 Yellow Corn), (2) quantity in bushels, (3) pickup county or origin, (4) delivery location, and (5) requested delivery date. We will reply in the same issue to confirm quantity, delivery date and price. The order is confirmed once both sides agree in the issue."
+  "how_to_order": "Request a trial shipment of U.S. No. 2 Yellow Corn. Include the grade, bushels, pickup county, delivery location and requested date in a GitHub issue. We’ll confirm availability and price in the same thread. Both sides must agree before the order is final."
 }
