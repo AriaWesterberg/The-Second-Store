@@ -17,13 +17,20 @@ a { color: #215c48; }
 #summary dd { margin: .25rem 0 0; font-size: 1.5rem; font-weight: 650; }
 </style>
 <main>
+<nav><a href="../">Minnesota corn storefront</a> · <a href="https://github.com/AriaWesterberg/The-Second-Store/tree/main/pitch">Team pitch</a></nav>
 <h1>Team metrics</h1>
+<p>Our targets describe the proposed pilot. The comparison figures below come from different tests, assumptions and case studies. A numerical gap alone cannot show how much a buyer would gain by switching.</p>
 <p id="status" role="status">Loading metrics…</p>
 <dl id="summary"></dl>
 <section aria-label="Team metrics table" tabindex="0"><table hidden><thead></thead><tbody></tbody></table></section>
 <p><a href="./metrics.csv">Open source CSV</a></p>
+<h2>What each team member would test</h2>
+<article><h3><a href="../Students/nick-meyer/capability.html">PLAN · Nick Meyer</a></h3><p>Nick’s 2023 USDA county backtest scored 89% versus 89.6% using the prior year. The 90% target is a goal. The value for dispatchers is knowing where to reserve trucks and storage.</p><a href="../Students/nick-meyer/mn-corn-harvest-trucks-storage.html">Harvest capacity data</a></article>
+<article><h3><a href="../Students/Luke%20Miranda/capability.html">SOURCE · Luke Miranda</a></h3><p>The 85% pilot target is 12 percentage points above FMI’s 73% grocery benchmark. RJW’s 98.5% comes from shipment consolidation for a food producer. We would verify our own results against original orders and receipts.</p><a href="../Students/Luke%20Miranda/minnesota-truck-routes.html">Truck routes data</a></article>
+<article><h3><a href="../Students/Hogan%20Sinjem/capability.html">DELIVER · Hogan Sinjem</a></h3><p>The 97% perfect order target is above the 94% planning assumption and below the 98.5% comparison assumption. The pilot would check timing, quantity, damage and paperwork. Walmart’s example illustrates tracking technology.</p><a href="../Students/Hogan%20Sinjem/index.html">Minnesota weather data</a></article>
+<article><h3><a href="../Students/aria-westerberg/capability.html">RETURN · Aria Westerberg</a></h3><p>Aria’s target is to identify the farm in under two minutes for lots with complete, verified records. The synthetic test times a lookup only. A pilot must include staff verification. Walmart’s 2.2 seconds came from a separate mango trial.</p><a href="../Students/aria-westerberg/index.html">Harvest precipitation data</a> · <a href="../Students/aria-westerberg/trace-test.html">Try the lot lookup</a></article>
 <section aria-labelledby="route-heading">
-<h2 id="route-heading">Luke Miranda · Minnesota truck routes</h2>
+<h2 id="route-heading">Minnesota truck routes for sourcing decisions</h2>
 <p>Which out-of-state markets should a Minnesota agricultural distributor evaluate first for a dedicated truck route?</p>
 <table><caption>Leading destination by shipment value (FAF6, millions of 2022 dollars)</caption><thead><tr><th>Commodity</th><th>Destination</th><th>Shipment value ($M)</th></tr></thead><tbody id="routes"></tbody></table>
 <p id="route-status" role="status">Loading shipment values.</p>
@@ -58,7 +65,7 @@ async function displayMetrics() {
   const [headers, ...records] = parseCSV(await response.text());
   if (!headers) throw Error('CSV is empty');
   const table = document.querySelector('table');
-  const labels = {incumbent_value:'Incumbent value', our_value:'Our value', real_company:'Real company', source_url:'Source', as_of:'As of'};
+  const labels = {incumbent_value:'Reference value', our_value:'Example or test value', real_company:'Real company', source_url:'Source', as_of:'As of'};
   const heading = table.tHead.insertRow();
   for (const key of headers) {
     const cell = document.createElement('th');
@@ -80,7 +87,7 @@ async function displayMetrics() {
   }
   const gapHeading = document.createElement('th');
   gapHeading.scope = 'col';
-  gapHeading.textContent = 'Gap (ours minus incumbent)';
+  gapHeading.textContent = 'Difference from reference';
   heading.append(gapHeading);
 
   const pillars = new Set();
@@ -107,8 +114,8 @@ async function displayMetrics() {
   const summary = document.querySelector('#summary');
   for (const [label, value] of [
     ['Pillars tracked', pillars.size],
-    ['Team values reported', reported + ' of ' + records.length],
-    ['Benchmark comparisons available', comparable + ' of ' + records.length],
+    ['Examples or tests listed', reported + ' of ' + records.length],
+    ['Reference pairs', comparable + ' of ' + records.length],
     ['Targets set', targets + ' of ' + records.length]
   ]) {
     const card = document.createElement('div');
