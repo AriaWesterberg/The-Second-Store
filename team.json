@@ -1,30 +1,30 @@
 {
   "name": "The Second Team",
-  "tagline": "Precision built, ready for takeoff.",
-  "link": "https://airandspace.si.edu/air-and-space-quarterly/summer-2022/some-assembly-required",
-  "chain": "Model Airplane Supply Chain",
-  "about": "We manufacture and supply model airplanes for customers seeking affordable, high-quality aircraft models. Our company offers multiple airplane options, straightforward ordering, and reliable fulfillment.",
+  "tagline": "Minnesota corn, moved where and when you need it.",
+  "link": "Deliver",
+  "chain": "A",
+  "about": "The Second Team is a student-run Deliver firm in the OPMT 375 Supply Lab, working in Minnesota's corn supply chain. We plan harvest capacity before the crop comes in, confirm grain supply with growers, deliver orders on time and in full to processors and buyers, and keep every lot traceable back to its farm of origin. The capabilities listed here are proposals we are testing in the lab, not deployed systems.",
   "members": [
     {
       "name": "Aria Westerberg",
       "github": "AriaWesterberg",
-      "role": "Planner"
+      "role": "Return Lead · lot traceability and returns"
     },
     {
       "name": "Hogan Sinjem",
       "github": "Hogan-Sinjem",
-      "role": "Financial Management"
+      "role": "Deliver Lead · order fulfillment"
     },
     {
       "name": "Nick Meyer",
       "github": "nickmey15",
-      "role": "Operation Lead"
+      "role": "Plan Lead · harvest capacity planning"
     },
     {
       "name": "Luke Miranda",
       "github": "lmiranda04",
-      "role": "Inventory Manager"
+      "role": "Source Lead · grower supply"
     }
   ],
-  "how_to_order": "Open a GitHub Issue with the product, quantity, and requested delivery date."
+  "how_to_order": "Click \"Contact us\" to open a new GitHub Issue on this repo. Include: (1) crop and grade (for example, US No. 2 Yellow Corn), (2) quantity in bushels, (3) pickup county or origin, (4) delivery location, and (5) requested delivery date. We will reply in the same issue to confirm quantity, delivery date and price. The order is confirmed once both sides agree in the issue."
 }
