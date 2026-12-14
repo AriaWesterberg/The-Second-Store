@@ -16,4 +16,3 @@ Grocery retailers would need to adjust how they track deliveries, receive status
 
 UNFI could make switching easier by introducing the system gradually, providing short training sessions and customer support, and running a small pilot alongside existing tracking procedures. The AI agent would handle routine updates, while employees would verify unexpected disruptions such as weather delays. This would reduce manual work and help buyers build trust without relying entirely on AI. These are proposed capabilities, not confirmed existing features.
 
-Other pillars: team members can add their switching risks here.
