@@ -33,3 +33,47 @@ Paste the original full assignment prompt verbatim and any omitted prompts from 
 
 ## Remaining student work
 Add omitted verbatim prompts, confirm which suggestions you personally accepted or rejected, and answer the three assigned reflection questions in your own words. Actual presentation answers and grades have not been supplied. This reconstructed log is not a claim of completeness.
+
+## Expanded chronological record — final project
+The entries below reconstruct the available project conversations. Quotation marks indicate recovered wording; other prompts are paraphrases, not verbatim transcripts. Earlier entries above are retained for provenance.
+
+| Prompt or task | AI output | Change, rejection or verification |
+|---|---|---|
+| November 5: create storefront from course template and configure team | Team and catalog JSON guidance | Initial model-airplane context was later superseded by Minnesota agriculture; no unsupported registry assignment claimed. |
+| Harvest to Screen: choose RETURN and weather data | Minnesota harvest precipitation page and data downloader | Live API retrieval failed in assistant environment; user downloaded actual data, and stored JSON replaced live dependency. |
+| Add personal code comments and publish page | HTML and GitHub commits | Existing capitalized Students directory used after checking path. |
+| Checkpoint A: select Level 1 metric and company example | Time to trace a lot; Walmart/IBM mango case; proposed 120-second target | Target is a proposal, not measured performance. |
+| Session 7 entry: independent evidence | Independent news coverage of Walmart pilot | Company-reported result distinguished from independent replication. |
+| Session 7 exit: dashboard row, fair comparison and NLP opportunity | CSV row and explanation of extracting lot IDs from documents | Same units alone do not establish comparability; AI extraction requires verification. |
+| Checkpoint B: complete dashboard row and prototype evidence | Synthetic lookup test and dashboard code | Initial precise timing rejected as unverified; actual batch test documented below. |
+| Session 8 entry: rank automation opportunities | Record extraction, retrieval and exception handling ideas | Proposed automation only; human verification retained. |
+| Session 8 exit: claim, mechanism and new constraint | Draft capability explanation | Incorrect or missing lot identifiers identified as risk; no autonomous recall claim. |
+| Session 9 entry: switching costs and integration | Field mapping and buyer workflow explanation | Proposed CSV handoff, onboarding and parallel pilot; not deployed integration. |
+| Session 9 exit: buyer objection and response | Objection about synthetic evidence and two-minute target | Narrowed claim to complete verified records; objection was proposed practice, not confirmed peer feedback. |
+| Checkpoint C: six-element capability page and homepage link | RETURN capability page, PR #5 | Page published; Nick's approval recorded on PR #5. |
+| Prepare final pitch and rubric review | Scripts, evidence review and buyer Q&A | Identified mismatched baseline definition and need to distinguish assumptions from results. |
+| Redesign four DELIVER and RETURN slides | Generated visual alternatives and Work prompt | Mismatched navy designs and wrong pillars rejected; final presentation retained cream/green identity. |
+| Prepare script for final slides 10–13 | Two-pillar speaking script | Kept target and test limitations explicit; actual speaking performance not recorded here. |
+| Practice professor questions using supplied material | Explain and transfer practice questions | Practice scenarios only, not actual exam questions. |
+| “using this rubric and my github, can you check to make sure that i've hit every criteria?” | Repository and rubric audit | Identified missing MAKE, outdated roles, unsupported delivery comparisons and incomplete log. |
+| “we finished with the presentation and questions so can you fix all github files that need to be updated for me?” | Ten-file update, PR #14 | Preserved teammate work; corrected RETURN baseline and updated roles; user merged changes. MAKE and DELIVER evidence gaps remain. |
+| “I made the merge request, what's next” | Checked main and supplied remaining checklist | Main contained new DELIVER page and revised CSV; live deployment not independently tested. |
+| Teamwork Reflection: include inability to attend consistently and teammate support | Draft reflection | Based on user's stated experience; user should review wording. |
+| Final AI Log and Reflection assignment: three questions and about 250 words | Draft on traceability, data accuracy and grain moisture | Grain moisture was AI's suggested signal; user should confirm it reflects their own judgment. |
+| “can you update my AI log in the github?” | Expanded this chronological record | Preserved earlier entries and disclosed incomplete verbatim prompt recovery. |
+
+## Verified AI error: prototype timing
+The assistant initially supplied precise lookup timing that had not been verified. A subsequent actual JavaScript batch test in the assistant's execution environment used 100 synthetic records, five lot IDs and 100,000 repeated lookups with correctness checks. It took 296 milliseconds (0.296 seconds), yielding 0.00000296 seconds per lookup on average. All checks passed. The earlier timing was superseded. This measures retrieval and loop/check overhead, not ingestion, network or human verification. See [test methodology](trace-test-results.md). The user should not describe this as a personally executed test unless they also ran it.
+
+A second correction was the dashboard comparison: Walmart's 2.2-second digital pilot was originally placed in the incumbent column and synthetic retrieval in our_value. The rubric defines the incumbent as a traditional supplier and our_value as a real-company digital result. PR #14 changed RETURN to approximately 604800 seconds (historical Walmart manual trace proxy), 2.2 seconds (reported digital pilot), and 120 seconds (proposed target). The historical proxy is not an industry average. DELIVER's 98.5% and 94% remain unverified assumptions.
+
+## Evidence and review links
+- [Weather data page](index.html)
+- [RETURN capability](capability.html)
+- [DELIVER capability](deliver.html)
+- [Dashboard CSV](../../dashboard/metrics.csv)
+- [Checkpoint C review](https://github.com/AriaWesterberg/The-Second-Store/pull/5)
+- [Final repository changes](https://github.com/AriaWesterberg/The-Second-Store/pull/14)
+
+## Completeness statement
+This is an expanded honest reconstruction, not an exhaustive transcript. Original wording of several earlier prompts could not be recovered. Add any omitted prompts from original chats and verify personal acceptance/rejection details before submitting. The reflection is a separate Canvas submission.
