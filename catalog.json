@@ -15,10 +15,17 @@
       "Target": "85% of orders on time and in full"
     },
     {
-      "name": "Adjust for delivery delays",
-      "description": "Hogan’s tracking proposal uses driver locations and weather to update arrival estimates. AI handles routine updates while staff verify disruptions so you can reschedule unloading.",
-      "Pillar": "DELIVER",
+      "name": "Meet grain quality specifications",
+      "description": "Hogan leads the proposed grain drying, cleaning and grading capability. MAKE evidence and metric documentation await his review.",
+      "Pillar": "MAKE",
       "Lead": "Hogan Sinjem",
+      "Target": "99% proposed target; metric definition pending teammate confirmation"
+    },
+    {
+      "name": "Adjust for delivery delays",
+      "description": "Aria’s tracking proposal uses driver locations and weather to update arrival estimates. AI handles routine updates while staff verify disruptions so you can reschedule unloading.",
+      "Pillar": "DELIVER",
+      "Lead": "Aria Westerberg",
       "Target": "97% perfect order fulfillment"
     },
     {

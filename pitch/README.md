@@ -22,15 +22,19 @@ The 85% pilot target is 12 percentage points above FMI’s 73% grocery benchmark
 
 [Luke Miranda’s pitch](luke-miranda.md) · [SOURCE capability](../Students/Luke%20Miranda/capability.html) · [Truck routes data](../Students/Luke%20Miranda/minnesota-truck-routes.html)
 
+## MAKE
+
+**Hogan Sinjem** — grain quality; proposed 99% target from the presentation. Metric definition and evidence pending Hogan’s own update.
+
 ## DELIVER
 
-**Hogan Sinjem**
+**Aria Westerberg** (adapted from Hogan’s original research)
 
-Hogan’s tracking proposal uses driver locations and weather to update arrival estimates. AI handles routine updates while staff verify disruptions so you can reschedule unloading.
+Aria’s tracking proposal uses driver locations and weather to update arrival estimates. AI handles routine updates while staff verify disruptions so you can reschedule unloading.
 
 The 97% perfect order target is above the 94% planning assumption and below the 98.5% comparison assumption. The pilot would check timing, quantity, damage and paperwork. Walmart’s example illustrates tracking technology.
 
-[Hogan Sinjem’s pitch](hogan-sinjem.md) · [DELIVER capability](../Students/Hogan%20Sinjem/capability.html) · [Minnesota weather data](../Students/Hogan%20Sinjem/index.html)
+[Original DELIVER research](hogan-sinjem.md) · [DELIVER capability](../Students/aria-westerberg/deliver.html) · [Minnesota weather data](../Students/Hogan%20Sinjem/index.html)
 
 ## RETURN
 
@@ -38,7 +42,7 @@ The 97% perfect order target is above the 94% planning assumption and below the 
 
 Aria’s team would match a lot ID to its farm, shipment date and inspection record. Quality staff would verify which lots need a hold or return.
 
-Aria’s target is to identify the farm in under two minutes for lots with complete, verified records. The synthetic test times a lookup only. A pilot must include staff verification. Walmart’s 2.2 seconds came from a separate mango trial.
+Aria’s target is to identify the farm in under two minutes for lots with complete, verified records. The synthetic test times a lookup only. A pilot must include staff verification. Walmart reported nearly seven days for manual tracing versus 2.2 seconds for its digital mango pilot; the historical manual time is a proxy, not an industry average.
 
 [RETURN capability](../Students/aria-westerberg/capability.html) · [Harvest precipitation data](../Students/aria-westerberg/index.html)
 

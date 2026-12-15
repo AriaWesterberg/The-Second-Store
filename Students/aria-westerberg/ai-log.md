@@ -24,3 +24,12 @@ The initial live API draft depended on an external service. The final index.html
 
 ## Before submission
 Paste the original full assignment prompt verbatim and any omitted prompts from the chat; this log contains summaries and observed evidence, not a complete verbatim transcript. Add your own three // ME: comments to index.html and verify the regional chart and recommendation lower on the page.
+
+## December 8–15: reconstructed prompt summary (not a complete transcript)
+- Asked for dashboard row, capability page, prototype evidence and publication. AI drafted pages and GitHub changes. The initial precise timing was unverified; replaced it with a measured batch test (see trace-test-results.md). The test is synthetic retrieval only.
+- Asked for pitch scripts, slide redesign and buyer Q&A practice for DELIVER and RETURN. AI drafted scripts and proposed visuals; user requested designs matching the original presentation and rejected mismatched generated designs. Delivery rates remain unverified assumptions.
+- Asked: "using this rubric and my github, can you check to make sure that i've hit every criteria?" AI audited main, identified outdated pillar ownership, missing MAKE documentation and unfair RETURN comparison.
+- Asked: "we finished with the presentation and questions so can you fix all github files that need to be updated for me?" AI prepared a review branch with ownership updates, DELIVER capability adapted from Hogan's original research, RETURN comparison using historical manual trace proxy and reported digital pilot, and shared documentation updates. No new operational results claimed. MAKE evidence awaits Hogan; DELIVER comparison still lacks comparable sourced rates.
+
+## Remaining student work
+Add omitted verbatim prompts, confirm which suggestions you personally accepted or rejected, and answer the three assigned reflection questions in your own words. Actual presentation answers and grades have not been supplied. This reconstructed log is not a claim of completeness.
