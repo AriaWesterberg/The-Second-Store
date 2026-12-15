@@ -24,11 +24,11 @@ a { color: #215c48; }
 <dl id="summary"></dl>
 <section aria-label="Team metrics table" tabindex="0"><table hidden><thead></thead><tbody></tbody></table></section>
 <p><a href="./metrics.csv">Open source CSV</a></p>
-<h2>What each team member would test</h2>
+<h2>What each team member would test</h2><p>MAKE · Hogan Sinjem: proposed 99% target from the presentation; metric definition, baseline and source require Hogan’s confirmation before adding his own CSV row.</p>
 <article><h3><a href="../Students/nick-meyer/capability.html">PLAN · Nick Meyer</a></h3><p>Nick’s 2023 USDA county backtest scored 89% versus 89.6% using the prior year. The 90% target is a goal. The value for dispatchers is knowing where to reserve trucks and storage.</p><a href="../Students/nick-meyer/mn-corn-harvest-trucks-storage.html">Harvest capacity data</a></article>
 <article><h3><a href="../Students/Luke%20Miranda/capability.html">SOURCE · Luke Miranda</a></h3><p>The 85% pilot target is 12 percentage points above FMI’s 73% grocery benchmark. RJW’s 98.5% comes from shipment consolidation for a food producer. We would verify our own results against original orders and receipts.</p><a href="../Students/Luke%20Miranda/minnesota-truck-routes.html">Truck routes data</a></article>
-<article><h3><a href="../Students/Hogan%20Sinjem/capability.html">DELIVER · Hogan Sinjem</a></h3><p>The 97% perfect order target is above the 94% planning assumption and below the 98.5% comparison assumption. The pilot would check timing, quantity, damage and paperwork. Walmart’s example illustrates tracking technology.</p><a href="../Students/Hogan%20Sinjem/index.html">Minnesota weather data</a></article>
-<article><h3><a href="../Students/aria-westerberg/capability.html">RETURN · Aria Westerberg</a></h3><p>Aria’s target is to identify the farm in under two minutes for lots with complete, verified records. The synthetic test times a lookup only. A pilot must include staff verification. Walmart’s 2.2 seconds came from a separate mango trial.</p><a href="../Students/aria-westerberg/index.html">Harvest precipitation data</a> · <a href="../Students/aria-westerberg/trace-test.html">Try the lot lookup</a></article>
+<article><h3><a href="../Students/aria-westerberg/deliver.html">DELIVER · Aria Westerberg</a></h3><p>The 97% perfect order target is above the 94% planning assumption and below the 98.5% comparison assumption. The pilot would check timing, quantity, damage and paperwork. Walmart’s example illustrates tracking technology.</p><a href="../Students/Hogan%20Sinjem/index.html">Minnesota weather data</a></article>
+<article><h3><a href="../Students/aria-westerberg/capability.html">RETURN · Aria Westerberg</a></h3><p>Aria’s target is to identify the farm in under two minutes for lots with complete, verified records. The synthetic test times a lookup only. A pilot must include staff verification. Walmart’s historical manual trace took nearly seven days (approximately 604,800 seconds), versus 2.2 seconds in its reported digital mango trial. This is a historical proxy, not an industry average.</p><a href="../Students/aria-westerberg/index.html">Harvest precipitation data</a> · <a href="../Students/aria-westerberg/trace-test.html">Try the lot lookup</a></article>
 <section aria-labelledby="route-heading">
 <h2 id="route-heading">Minnesota truck routes for sourcing decisions</h2>
 <p>Which out-of-state markets should a Minnesota agricultural distributor evaluate first for a dedicated truck route?</p>
@@ -75,7 +75,7 @@ async function displayMetrics() {
   }
   for (const record of records) {
     const row = table.tBodies[0].insertRow();
-    row.id = record[headers.indexOf('owner')].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+    row.id = (record[headers.indexOf('pillar')] + '-' + record[headers.indexOf('owner')]).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
     headers.forEach((key, index) => {
       const cell = row.insertCell();
       const value = record[index] || '';
@@ -107,6 +107,7 @@ async function displayMetrics() {
       return;
     }
     comparable++;
+    if (get('pillar').toUpperCase() === 'DELIVER') { gapCell.textContent = 'Unverified assumptions'; return; }
     const gap = ours - incumbent;
     const unit = get('unit') === '%' ? 'percentage points' : get('unit');
     gapCell.textContent = (gap > 0 ? '+' : '') + gap.toLocaleString('en-US', {maximumFractionDigits: 6}) + ' ' + unit;
