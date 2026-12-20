@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corn grade data and pilot calculator | MAKE</title>
+<link rel="stylesheet" href="../../style.css">
+<style>
+body{--bg:#f8f7ef;--ink:#19382d;--accent:#18533c;--muted:#446252;--panel:#fff;--line:#cddbd0;font-size:17px}
+header{background:#103d30;color:white}header a,header .eyebrow{color:#ffdc8e}header h1{color:white;line-height:1.15;margin:16px 0}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:1.45rem;letter-spacing:normal;text-transform:none;color:var(--ink)}
+p,li{max-width:72ch}li{margin:.6rem 0}section{margin:32px 0}
+table{border-collapse:collapse;width:100%;background:white}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right;font-weight:bold}tr:last-child{color:var(--accent)}
+input,button{font:inherit;padding:8px;max-width:100%}input{width:8em;display:block}form{display:flex;align-items:end;gap:14px;flex-wrap:wrap}button{border:none;cursor:pointer}output{display:block;margin:18px 0;font-weight:bold}footer{padding-bottom:30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="../../">Storefront</a><a href="../../dashboard/#make-hogan-sinjem">Team dashboard</a><a href="make.html">MAKE capability</a></nav>
+<p class="eyebrow">MAKE · Hogan Sinjem</p><h1>Corn grade data and pilot calculator</h1>
+<p>How many loads could need rework while we still meet our 99% first-inspection target?</p></div></header>
+<main class="wrap">
+<section><h2>U.S. harvest samples meeting No. 2 grade factors</h2>
+<p>Choose a harvest year to compare the national sample rate with the proposed pilot target.</p>
+<label>Harvest year <select id="year"><option>2024</option><option>2023</option></select></label>
+<output id="comparison" aria-live="polite"></output>
+<p>National samples give context for the target. Use actual inspection records to compare suppliers.</p>
+<p>U.S. Grains Council Corn Harvest Quality Reports, <a href="https://grains.org/wp-content/uploads/2024/12/2024-25-USGC-Corn-Harvest-Report.pdf#page=10">2024/25</a> and <a href="https://grains.org/wp-content/uploads/2023/11/2023-24-USGC-Corn-Harvest-Report-compressed.pdf#page=10">2023/24</a>. <a href="make-quality.csv" download>Download the two rates</a>.</p></section>
+<section><h2>Try a hypothetical pilot</h2>
+<p>Enter the number of loads inspected and how many failed the first inspection. Count each load once, even when it passes a later test. These examples stay in your browser.</p>
+<form id="trial"><label>Loads inspected<input type="number" id="total" required min="1" step="1" max="1000000" value="100"></label><label>First inspection failures<input type="number" id="miss" min="0" step="1" required value="1"></label><button class="button">Calculate</button></form>
+<output id="result" aria-live="polite"></output>
+<p>Even if one trial load passes, that alone cannot establish a long-term 99% pass rate. We would report both the count and the rate.</p></section>
+<script>
+const el = id => document.getElementById(id);
+// ME: The two public harvest rates come from the Council reports linked above.
+async function loadRates(){
+  const response=await fetch('make-quality.csv');
+  if (!response.ok) throw Error('CSV unavailable');
+  const rates=new Map((await response.text()).trim().split(/\r?\n/).slice(1).map(line=>line.split(',')));
+  function compare(){
+    const year=el('year').value, rate=Number(rates.get(year));
+    el('comparison').textContent=year+' harvest sample rate: '+rate+'%. Our 99% target is '+(99-rate).toFixed(1)+' percentage points higher.';
+  }
+  el('year').onchange=compare;compare();
+}
+loadRates().catch(()=>el('comparison').textContent='Unable to load data. See the reports below.');
+function calculate(){
+  const n=el('total').valueAsNumber, f=el('miss').valueAsNumber;
+  if(!Number.isInteger(n)||!Number.isInteger(f)||n<1||f<0||f>n){el('result').textContent='Enter a positive load count and zero to that many failures.';return;}
+  const limit=Math.floor(n/100);
+  el('result').textContent=(n-f)+' of '+n+' loads passed ('+Number((100*(n-f)/n).toFixed(5))+'%). This example '+(f<=limit?'meets':'falls below')+' the target. Maximum first inspection failures at this volume: '+limit+'.';
+}
+el('trial').onsubmit=e=>{e.preventDefault();calculate()};el('trial').oninput=calculate;calculate();
+</script>
+</main><footer class="wrap"><a href="../../">The Second Team</a> · Minnesota corn distribution</footer>
+</body></html>

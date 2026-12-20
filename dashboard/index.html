@@ -24,8 +24,9 @@ a { color: #215c48; }
 <dl id="summary"></dl>
 <section aria-label="Team metrics table" tabindex="0"><table hidden><thead></thead><tbody></tbody></table></section>
 <p><a href="./metrics.csv">Open source CSV</a></p>
-<h2>What each team member would test</h2><p>MAKE · Hogan Sinjem: proposed 99% target from the presentation; metric definition, baseline and source require Hogan’s confirmation before adding his own CSV row.</p>
+<h2>What each team member would test</h2>
 <article><h3><a href="../Students/nick-meyer/capability.html">PLAN · Nick Meyer</a></h3><p>Nick’s 2023 USDA county backtest scored 89% versus 89.6% using the prior year. The 90% target is a goal. The value for dispatchers is knowing where to reserve trucks and storage.</p><a href="../Students/nick-meyer/mn-corn-harvest-trucks-storage.html">Harvest capacity data</a></article>
+<article><h3><a href="../Students/Hogan%20Sinjem/make.html">MAKE · Hogan Sinjem</a></h3><p>We’d grade each load before shipment. The pilot target is 99% passing U.S. No. 2 Yellow Corn or better at first inspection. That is 2.8 percentage points above the 2024 national harvest sample rate of 96.2%. The 2023 sample rate was 96.7%. We have no pilot results yet.</p><a href="../Students/Hogan%20Sinjem/make-data.html">Compare harvest years and test the pilot calculation</a></article>
 <article><h3><a href="../Students/Luke%20Miranda/capability.html">SOURCE · Luke Miranda</a></h3><p>The 85% pilot target is 12 percentage points above FMI’s 73% grocery benchmark. RJW’s 98.5% comes from shipment consolidation for a food producer. We would verify our own results against original orders and receipts.</p><a href="../Students/Luke%20Miranda/minnesota-truck-routes.html">Truck routes data</a></article>
 <article><h3><a href="../Students/aria-westerberg/deliver.html">DELIVER · Aria Westerberg</a></h3><p>The 97% perfect order target is above the 94% planning assumption and below the 98.5% comparison assumption. The pilot would check timing, quantity, damage and paperwork. Walmart’s example illustrates tracking technology.</p><a href="../Students/Hogan%20Sinjem/index.html">Minnesota weather data</a></article>
 <article><h3><a href="../Students/aria-westerberg/capability.html">RETURN · Aria Westerberg</a></h3><p>Aria’s target is to identify the farm in under two minutes for lots with complete, verified records. The synthetic test times a lookup only. A pilot must include staff verification. Walmart’s historical manual trace took nearly seven days (approximately 604,800 seconds), versus 2.2 seconds in its reported digital mango trial. This is a historical proxy, not an industry average.</p><a href="../Students/aria-westerberg/index.html">Harvest precipitation data</a> · <a href="../Students/aria-westerberg/trace-test.html">Try the lot lookup</a></article>
@@ -82,7 +83,8 @@ async function displayMetrics() {
       if (key === 'source_url' && /^https?:\/\//i.test(value)) {
         const link = document.createElement('a');
         link.href = value; link.textContent = 'View source'; cell.append(link);
-      } else cell.textContent = value || '—';
+      } else if (key === 'our_value' && row.id.startsWith('make-') && !value) cell.textContent = 'Not yet measured';
+      else cell.textContent = value || '—';
     });
   }
   const gapHeading = document.createElement('th');
@@ -103,7 +105,7 @@ async function displayMetrics() {
     if (number(get('target')) !== null) targets++;
     const gapCell = table.tBodies[0].rows[index].insertCell();
     if (ours === null || incumbent === null) {
-      gapCell.textContent = 'Awaiting values';
+      gapCell.textContent = pillar === 'make' ? 'Awaiting pilot inspections' : 'Awaiting values';
       return;
     }
     comparable++;
