@@ -14,6 +14,12 @@ p,li{max-width:72ch}li{margin:.6rem 0}section{margin:32px 0}
 table{border-collapse:collapse;width:100%;background:white}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
 td:last-child,th:last-child{text-align:right;font-weight:bold}tr:last-child{color:var(--accent)}
 input,button{font:inherit;padding:8px;max-width:100%}input{width:8em;display:block}form{display:flex;align-items:end;gap:14px;flex-wrap:wrap}button{border:none;cursor:pointer}output{display:block;margin:18px 0;font-weight:bold}footer{padding-bottom:30px}
+.example{background:#edf4ec;color:#183c30;border-left:5px solid #267251;padding:clamp(16px,3vw,28px);margin:24px 0}
+.example h2,.example a{color:#15342f}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0}
+.inputs label{display:flex;flex-direction:column;justify-content:end;gap:5px;font-size:16px;font-weight:600}
+.inputs input,.inputs select{box-sizing:border-box;min-width:0;width:100%;padding:10px;font:inherit;color:#183c30;background:white;border:1px solid #638273;border-radius:4px}
+.example output{display:block;font-size:1.12em;font-weight:bold;line-height:1.45;margin:16px 0}
+.example button{cursor:pointer;background:#164436;color:white;border:0;border-radius:5px;font:inherit;font-size:16px;padding:10px 15px;margin:4px 6px 4px 0}
 </style>
 </head>
 <body>
@@ -22,13 +28,51 @@ input,button{font:inherit;padding:8px;max-width:100%}input{width:8em;display:blo
 <p class="eyebrow">MAKE · Hogan Sinjem</p><h1>Corn grade data and pilot calculator</h1>
 <p>How many loads could need rework while we still meet our 99% first-inspection target?</p></div></header>
 <main class="wrap">
+<section class="example" id="sample">
+<h2>Would you hold this load?</h2>
+<p>Try these simulated inspection results against four <a href="https://www.ams.usda.gov/sites/default/files/media/GrainGradingPrimer11272017.pdf#page=62">USDA No. 2 corn limits</a>. Heat damage counts toward total damage.</p>
+<div class="inputs">
+<label>Test weight (lb/bu) · minimum 54<input id="weight" type="number" min="0" step="any" value="55"></label>
+<label>Total damage (%) · maximum 5<input id="damage" type="number" min="0" max="100" step="any" value="4"></label>
+<label>Heat damage (%) · maximum 0.2<input id="heat" type="number" min="0" max="100" step="any" value="0.1"></label>
+<label>Broken corn and foreign material (%) · maximum 3<input id="broken" type="number" min="0" max="100" step="any" value="2"></label>
+</div>
+<button type="button" id="limit">At the limits</button><button type="button" id="bad">Excess heat damage</button><button type="button" id="good">Reset sample</button>
+<output for="weight damage heat broken" aria-live="polite" id="decision"></output>
+<p>For this hypothetical batch, 98 of the previous 99 loads passed on the first inspection. Assume all other checks pass. The sample above is load 100.</p>
+<output id="batch" aria-live="polite"></output>
+<p>This exercise covers four factors only. Quality staff still need to verify the full grade, yellow class and buyer requirements before issuing a certificate.</p>
+</section>
+<script>
+const fields=['weight','damage','heat','broken'].map(id=>document.getElementById(id));
+const decision=document.getElementById('decision'), batch=document.getElementById('batch');
+function inspectSample(){
+ const [w,d,h,b]=fields.map(f=>f.valueAsNumber);
+ batch.textContent='';
+ if(![w,d,h,b].every(Number.isFinite)||w<=0||[d,h,b].some(v=>v<0||v>100)){decision.textContent='Enter a positive weight and percentages between 0 and 100.';return}
+ if(h>d){decision.textContent='Check the sample. Heat damage cannot exceed total damage.';return}
+ const failures=[];
+ if(w<54)failures.push('low test weight');
+ if(d>5)failures.push('excess total damage');
+ if(h>0.2)failures.push('excess heat damage');
+ if(b>3)failures.push('excess broken corn or foreign material');
+ decision.textContent=failures.length?'Hold for review due to '+failures.join(', ')+'. Record the first failure even if the lot passes a retest.':'All four figures meet the limits. Continue the full inspection before release.';
+ batch.textContent=failures.length?'98 of 100 would pass (98%). The batch misses the 99% goal.':'99 of 100 would pass (99%). The batch meets the goal.';
+}
+fields.forEach(f=>f.oninput=inspectSample);
+for(const [id,values] of Object.entries({limit:[54,5,0.2,3],bad:[55,4,0.3,2],good:[55,4,0.1,2]})){
+ document.getElementById(id).onclick=()=>{fields.forEach((f,i)=>f.value=values[i]);inspectSample()};
+}
+inspectSample();
+</script>
+
 <section><h2>U.S. harvest samples meeting No. 2 grade factors</h2>
 <p>Choose a harvest year to compare the national sample rate with the proposed pilot target.</p>
 <label>Harvest year <select id="year"><option>2024</option><option>2023</option></select></label>
 <output id="comparison" aria-live="polite"></output>
 <p>National samples give context for the target. Use actual inspection records to compare suppliers.</p>
 <p>U.S. Grains Council Corn Harvest Quality Reports, <a href="https://grains.org/wp-content/uploads/2024/12/2024-25-USGC-Corn-Harvest-Report.pdf#page=10">2024/25</a> and <a href="https://grains.org/wp-content/uploads/2023/11/2023-24-USGC-Corn-Harvest-Report-compressed.pdf#page=10">2023/24</a>. <a href="make-quality.csv" download>Download the two rates</a>.</p></section>
-<section><h2>Try a hypothetical pilot</h2>
+<section><h2>Try a different batch size</h2>
 <p>Enter the number of loads inspected and how many failed the first inspection. Count each load once, even when it passes a later test. These examples stay in your browser.</p>
 <form id="trial"><label>Loads inspected<input type="number" id="total" required min="1" step="1" max="1000000" value="100"></label><label>First inspection failures<input type="number" id="miss" min="0" step="1" required value="1"></label><button class="button">Calculate</button></form>
 <output id="result" aria-live="polite"></output>
