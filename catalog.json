@@ -8,18 +8,18 @@
       "Target": "90% forecast accuracy"
     },
     {
+      "name": "Meet grain quality specifications",
+      "description": "Hogan’s team would use bin sensors to guide drying and cleaning, then grade every load before shipping. Your staff can match the grade certificate to the lot at the dock.",
+      "Pillar": "MAKE",
+      "Lead": "Hogan Sinjem",
+      "Target": "99% of loads meeting U.S. No. 2 Yellow Corn or better on first inspection"
+    },
+    {
       "name": "Check supply before pickup",
       "description": "Luke’s purchasing team would check grower confirmations in a shared portal. If a grower confirms only 600 of 1,000 bushels, the buyer can seek the remaining 400 before Friday.",
       "Pillar": "SOURCE",
       "Lead": "Luke Miranda",
       "Target": "85% of orders on time and in full"
-    },
-    {
-      "name": "Meet grain quality specifications",
-      "description": "Hogan leads the proposed grain drying, cleaning and grading capability. MAKE evidence and metric documentation await his review.",
-      "Pillar": "MAKE",
-      "Lead": "Hogan Sinjem",
-      "Target": "99% proposed target; metric definition pending teammate confirmation"
     },
     {
       "name": "Adjust for delivery delays",

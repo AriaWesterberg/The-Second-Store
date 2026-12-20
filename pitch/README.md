@@ -12,6 +12,14 @@ Nick’s 2023 USDA county backtest scored 89% versus 89.6% using the prior year.
 
 [Nick Meyer’s pitch](nick-meyer.md) · [PLAN capability](../Students/nick-meyer/capability.html) · [Harvest capacity data](../Students/nick-meyer/mn-corn-harvest-trucks-storage.html)
 
+## MAKE
+
+**Hogan Sinjem**
+
+We’d monitor bin moisture and temperature, then grade each outbound load. Our target is 99% passing U.S. No. 2 Yellow Corn or better on first inspection. The 2024 national harvest sample rate was 96.2%. Our pilot has yet to measure outbound loads.
+
+[Hogan’s MAKE pitch](hogan-make.md) · [MAKE capability](../Students/Hogan%20Sinjem/make.html) · [Grain quality data](../Students/Hogan%20Sinjem/make-data.html)
+
 ## SOURCE
 
 **Luke Miranda**
@@ -21,10 +29,6 @@ Luke’s purchasing team would check grower confirmations in a shared portal. If
 The 85% pilot target is 12 percentage points above FMI’s 73% grocery benchmark. RJW’s 98.5% comes from shipment consolidation for a food producer. We would verify our own results against original orders and receipts.
 
 [Luke Miranda’s pitch](luke-miranda.md) · [SOURCE capability](../Students/Luke%20Miranda/capability.html) · [Truck routes data](../Students/Luke%20Miranda/minnesota-truck-routes.html)
-
-## MAKE
-
-**Hogan Sinjem** — grain quality; proposed 99% target from the presentation. Metric definition and evidence pending Hogan’s own update.
 
 ## DELIVER
 
@@ -48,6 +52,6 @@ Aria’s target is to identify the farm in under two minutes for lots with compl
 
 ## A trial before you switch
 
-Start with one shipment of U.S. No. 2 Yellow Corn. Map product codes and lot IDs together, confirm quantities and delivery windows, and keep existing tracking and recall procedures running. Check the original order against the receipt and ask quality staff to trace the lot. A single trial tests the workflow. Compare performance over multiple similar orders before expanding.
+Start with 1,000 bushels of U.S. No. 2 Yellow Corn delivered by January 15, 2027. Check the grade certificate against your dock inspection. Map product codes and lot IDs together, confirm quantities and delivery windows, and keep existing tracking and recall procedures running. Check the original order against the receipt and ask quality staff to trace the lot. A single trial tests the workflow. If the shipment meets your requirements, move to a 30-day pilot and measure all five targets before a longer commitment.
 
 [Review switching risks](notes.md) · [Compare metrics](https://ariawesterberg.github.io/The-Second-Store/dashboard/) · [Request a trial shipment](https://github.com/AriaWesterberg/The-Second-Store/issues/new/choose)
