@@ -84,6 +84,7 @@ async function displayMetrics() {
         const link = document.createElement('a');
         link.href = value; link.textContent = 'View source'; cell.append(link);
       } else if (key === 'our_value' && row.id.startsWith('make-') && !value) cell.textContent = 'Not yet measured';
+      else if (key === 'our_value' && row.id.startsWith('source-') && value) cell.textContent = value + '% (RJW example)';
       else cell.textContent = value || '—';
     });
   }
@@ -102,17 +103,19 @@ async function displayMetrics() {
     const ours = number(get('our_value'));
     const incumbent = number(get('incumbent_value'));
     if (ours !== null) reported++;
-    if (number(get('target')) !== null) targets++;
+    const target = number(get('target'));
+    if (target !== null) targets++;
+    const comparison = pillar === 'source' ? target : ours;
     const gapCell = table.tBodies[0].rows[index].insertCell();
-    if (ours === null || incumbent === null) {
+    if (comparison === null || incumbent === null) {
       gapCell.textContent = pillar === 'make' ? 'Awaiting pilot inspections' : 'Awaiting values';
       return;
     }
     comparable++;
     if (get('pillar').toUpperCase() === 'DELIVER') { gapCell.textContent = 'Unverified assumptions'; return; }
-    const gap = ours - incumbent;
+    const gap = comparison - incumbent;
     const unit = get('unit') === '%' ? 'percentage points' : get('unit');
-    gapCell.textContent = (gap > 0 ? '+' : '') + gap.toLocaleString('en-US', {maximumFractionDigits: 6}) + ' ' + unit;
+    gapCell.textContent = (pillar === 'source' ? 'Pilot target vs. FMI benchmark: ' : '') + (gap > 0 ? '+' : '') + gap.toLocaleString('en-US', {maximumFractionDigits: 6}) + ' ' + unit;
   });
   const summary = document.querySelector('#summary');
   for (const [label, value] of [
