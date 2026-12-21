@@ -119,3 +119,57 @@ These figures were recalculated from the extracted daily records. They are not a
 - `index.html` — self-contained interactive dashboard.
 - `weather_daily_summary.csv` — daily weather records extracted from the uploaded HTML.
 ading ai-log (3).md…]()
+
+
+## MAKE Pillar – December 2026
+
+Later in the project, I transitioned from the Deliver pillar to the Make pillar. My focus shifted from weather-related delivery challenges to grain moisture monitoring, production efficiency, and quality control.
+
+### AI prompts and instructions
+
+- "I am not longer doing Deliver, I am now fully Make"
+- "for my slides of make for hogan sinjem, does it talk about how ai is implimented in this process to make it more digitial?"
+- "so now that we have established that, can you write out my full speaker notes for me?"
+- "do my slides align with what the final project is graded on"
+- "can you help fill in slide 15?"
+- "can you remake slide 15 to show what you just did above?"
+- "why does grain moisture matter?"
+- "based off of everything i have sent, what kinds of questions will my professor ask me about the make pillar"
+
+### How AI was used
+
+- Helped explain how grain moisture and temperature affect grain quality.
+- Helped explain how AI could use sensor data to identify potential problems and recommend adjustments to drying equipment.
+- Assisted with organizing presentation slides and speaker notes.
+- Helped review the presentation against the project requirements.
+- Generated potential questions to help me prepare for the final presentation.
+
+### Data and source references
+
+- [USDA grain-grading standards](https://www.ams.usda.gov/sites/default/files/media/GrainGradingPrimer11272017.pdf#page=62) for U.S. No. 2 corn.
+- [U.S. Grains Council 2023 harvest-quality report](https://grains.org/wp-content/uploads/2023/11/2023-24-USGC-Corn-Harvest-Report-compressed.pdf#page=10): 96.7%.
+- [U.S. Grains Council 2024 harvest-quality report](https://grains.org/wp-content/uploads/2024/12/2024-25-USGC-Corn-Harvest-Report.pdf#page=10): 96.2%.
+- Our proposed first-inspection pass rate target of 99%.
+- [Ag Growth International's BinManager example](https://www.aggrowth.com/globalassets/2.0-resources/brochures/farm/binmanager/agi-bin-monitoring.pdf#page=10) illustrating more consistent grain drying in a vendor model.
+
+### Corrections and limitations
+
+- The 99% pass rate is our proposed target, not an actual measured result.
+- National harvest-quality data provides a reference point but does not represent an individual competitor's performance.
+- Moisture monitoring alone cannot determine whether corn meets all USDA No. 2 grading requirements.
+- AI recommendations still require human oversight and verification.
+- The interactive grain inspection calculator uses simulated examples rather than actual shipment inspection records.
+
+### MAKE project files
+
+- [make.html](make.html) – MAKE capability page.
+- [make-data.html](make-data.html) – Interactive grain inspection example and pilot calculator.
+- [make-quality.csv](make-quality.csv) – Published harvest-quality comparison rates.
+
+### What I learned
+
+One of my biggest takeaways from the Make pillar was understanding how AI can help identify problems before they affect production or product quality. AI can help operators make more informed decisions, but it does not replace the need for physical inspections, accurate data, and human judgment.
+
+### AI log update – December 21, 2026
+
+I asked ChatGPT to review my GitHub and AI log, then requested that the original Deliver section remain intact and that MAKE work be appended. ChatGPT drafted this additional section from available conversation history and repository files. The prompts above are available excerpts, not a complete record of every MAKE interaction. The source links and limitations reflect the existing MAKE pages; this update does not establish that I independently verified each external source.
