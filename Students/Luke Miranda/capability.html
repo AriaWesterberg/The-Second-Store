@@ -29,6 +29,12 @@ li{border-top:3px solid #609781;padding-top:10px}
 li strong{display:block;color:var(--accent);margin-bottom:5px}
 footer{padding-bottom:36px}
 @media(max-width:680px){ol{grid-template-columns:1fr;gap:14px}.label{font-size:15px}main{font-size:17px}}
+.example{background:#edf4ec;color:#183c30;border-left:5px solid #267251;padding:clamp(16px,3vw,28px);margin:24px 0}
+.example h2,.example a{color:#15342f}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0}
+.inputs label{display:flex;flex-direction:column;justify-content:end;gap:5px;font-size:16px;font-weight:600}
+.inputs input,.inputs select{box-sizing:border-box;min-width:0;width:100%;padding:10px;font:inherit;color:#183c30;background:white;border:1px solid #638273;border-radius:4px}
+.example output{display:block;font-size:1.12em;font-weight:bold;line-height:1.45;margin:16px 0}
+.example button{cursor:pointer;background:#164436;color:white;border:0;border-radius:5px;font:inherit;font-size:16px;padding:10px 15px;margin:4px 6px 4px 0}
 </style>
 </head>
 <body>
@@ -47,7 +53,7 @@ footer{padding-bottom:36px}
 </header>
 <main class="wrap">
   <section>
-    <h2>What if only half your grain is confirmed for Friday?</h2>
+    <h2>How we handle a partial confirmation</h2>
     <p>If a grower confirms only half your order on Tuesday, our buyer has until Friday to find the rest. <a href="https://eprocurement.nc.gov/vendor-purchase-order-status-guide/download?attachment=">North Carolina’s procurement guide</a> shows how this works in a purchasing portal. Suppliers can split an order line into confirmed and backordered quantities and enter an estimated delivery date.</p>
     <ol>
       <li><strong>1. Check the order</strong>The grower confirms the purchase order number, quantity and date. Our buyer sees that only half the grain is available.</li>
@@ -60,8 +66,34 @@ footer{padding-bottom:36px}
     <h2>How you can check our results</h2>
     <p>We’d match your receipts to every purchase order due, including orders that never arrived. For every 100 orders due, at least 85 must arrive in full by the original deadline. Moving a delivery date later won’t erase a miss.</p>
     <p>To see whether early warnings help, we’d track how many flagged shortages we resolve by the deadline. We’d also compare pilot OTIF with your current supplier’s rate for similar orders over the same period.</p>
-    <p>We’re starting at <strong>85%</strong> because the ordering process is new. If we consistently meet that target and both teams agree the records are accurate, we’ll discuss raising it to <strong>90%</strong>.</p>
+    <p>We chose <strong>85%</strong> as a starting goal while growers learn the confirmation process. If your supplier already exceeds 85%, meeting our target alone would give you little reason to switch. If we consistently meet that target and both teams agree the records are accurate, we’ll discuss raising it to <strong>90%</strong>.</p>
   </section>
+<section class="example" id="orders">
+<h2>Can we fill Friday’s order?</h2>
+<p>In this simulation, you need 1,000 bushels by Friday. On Tuesday the first grower confirms 600. Our buyer calls a second grower for the remaining 400.</p>
+<div class="inputs">
+<label>Bushels from the second grower<input type="number" id="extra" min="0" max="400" step="1" value="400"></label>
+<label>When does the balance arrive?<select id="day"><option>Friday</option><option>Saturday</option></select></label>
+</div>
+<p>Of 19 other orders due, 16 arrived on time and in full. The other three missed their deadlines. Friday’s order is the twentieth.</p>
+<output id="score" aria-live="polite" for="extra day"></output>
+<button type="button" id="late">Try a late delivery</button><button type="button" id="resetOrder">Reset example</button>
+<p>To judge the portal, we’d also track when we first learned of a shortage and how often we secured the balance before the deadline. A last-minute replacement could raise freight costs, so we’d compare those costs with the cost of a missed delivery.</p>
+</section>
+<script>
+const extra=document.getElementById('extra'), day=document.getElementById('day'), score=document.getElementById('score');
+function updateOrder(){
+ const n=extra.valueAsNumber;
+ if(!Number.isInteger(n)||n<0||n>400){score.textContent='Enter a whole number of bushels from 0 to 400.';return}
+ const short=400-(day.value==='Friday'?n:0);
+ const count=16+Number(short===0);
+ score.textContent=(short?short+' bushels short at the deadline.':'All 1,000 bushels arrived by Friday.')+' '+count+' of 20 orders qualify. OTIF is '+(count*5)+'%, '+(short?'below':'meeting')+' the 85% pilot target.';
+}
+extra.oninput=day.onchange=updateOrder;
+document.getElementById('late').onclick=()=>{extra.value=400;day.value='Saturday';updateOrder()};
+document.getElementById('resetOrder').onclick=()=>{extra.value=400;day.value='Friday';updateOrder()};
+updateOrder();
+</script>
   <section>
     <h2>What other companies found</h2>
     <p><strong>Supplier confirmations.</strong> <a href="https://sourceday.com/case-studies/sauer-compressors-supplier-otd/">SourceDay reports</a> that Sauer Compressors USA used suppliers’ confirmed dates to plan production and improved on-time delivery. The vendor measured timing alone. We’d also check whether you received the full quantity.</p>
